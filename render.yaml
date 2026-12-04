@@ -1,0 +1,18 @@
+# Render 배포 설정 (유료 + 영구 디스크: 서버를 껐다 켜도 계정이 남아요)
+services:
+  - type: web
+    name: sl-launcher
+    runtime: node
+    plan: starter          # 항상 켜져 있는 최저 유료 요금제. 가입 화면에서 요금을 꼭 확인하세요
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_DIR
+        value: /data       # 아래 디스크 위치에 계정 데이터를 저장
+      - key: ADMIN_KEY
+        generateValue: true  # 모니터링용 관리자 키 (Render 대시보드 > Environment 에서 확인)
+    disk:
+      name: sl-data
+      mountPath: /data
+      sizeGB: 1

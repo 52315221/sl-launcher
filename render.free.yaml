@@ -1,0 +1,14 @@
+# Render 무료 배포 설정 — 주의: 무료는 15분 동안 접속이 없으면 서버가 잠들고,
+# 잠들거나 재시작될 때마다 계정 데이터가 지워져요. 연습용으로만 쓰세요.
+# 사용하려면 이 파일 이름을 render.yaml 로 바꾸고 기존 render.yaml 은 지우세요.
+services:
+  - type: web
+    name: sl-launcher
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: ADMIN_KEY
+        generateValue: true
